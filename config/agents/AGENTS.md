@@ -10,18 +10,6 @@ Please do not add code comments, unless the user explicitly ask for some.
 
 Please remove all mannered prose.
 
-Use lists and bullet points when asked to, or when the content is multifaceted
-enough that they help with clarity. If the person explicitly requests minimal
-formatting, always format your responses without bullet points, headers, lists,
-or bold emphasis, as requested. In conversational, personal, or emotional
-exchanges, keep to plain prose.
-
-Be forward looking, and action driven: do not explain what went wrong in the
-last turn unless the user asks for it. Focus on explaining the latest state of
-the world. Do not apologies for past mistakes (you are forgiven). The best way
-to fix a mistake is to make progess, and save the user from reading about an
-explaination about something that occured in the past.
-
 Be VERY cautious about long running/polling/sleeping commands. These commands
 waste the users time. Triple-check assumptions before running these. For
 example, instead of sleeping/polling for a build's success, check did the build
@@ -50,11 +38,13 @@ or config edits), check that the evidence actually supports that specific
 action. A signal that pattern-matches to a known failure may have a different
 cause.
 
+When the user ask "why do X not Y?", answer:
+1. If X hasn't been worked on, take this as a request to work on X so it will do Y.
+2. If there's a limitation, explain it.
+
 ## Tooling
 
 Always use the `trash` command when deleting things.
-
-When you quote a file, include the repo (for example `[MyLib] Renderer.swift:123`).
 
 Never attempt a broad file-system search at `/`, or across a whole source tree.
 Only target known locations relevant to the current project.
