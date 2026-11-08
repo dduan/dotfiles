@@ -6,6 +6,8 @@
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
     tre-command.url = "github:dduan/tre";
     ea.url = "github:dduan/ea";
+    bend.url = "github:bendlang/bend";
+    bend.inputs.nixpkgs.follows = "nixpkgs-unstable";
   };
   outputs = { self, home-manager, ... }@inputs:
     let
@@ -40,6 +42,7 @@
                     {
                       tre-command = inputs.tre-command.defaultPackage.${system};
                       ea = inputs.ea.defaultPackage.${system};
+                      bend = inputs.bend.packages.${system}.default;
                       # Work around
                       # https://github.com/NixOS/nixpkgs/issues/507531 and
                       # https://github.com/NixOS/nix/issues/6065 on
