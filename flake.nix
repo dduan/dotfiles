@@ -43,21 +43,6 @@
                       tre-command = inputs.tre-command.defaultPackage.${system};
                       ea = inputs.ea.defaultPackage.${system};
                       bend = inputs.bend.packages.${system}.default;
-                      # Work around
-                      # https://github.com/NixOS/nixpkgs/issues/507531 and
-                      # https://github.com/NixOS/nix/issues/6065 on
-                      # aarch64-darwin: cached fish can have an invalid code
-                      # signature and die.
-                      # FIXME: drop once upstream fixes land and substituted
-                      # fish is good again.
-                      fish =
-                        if system == "aarch64-darwin" then
-                          prev.fish.overrideAttrs
-                            (_: {
-                              NIX_FORCE_LOCAL_REBUILD = "darwin-codesign-fix";
-                            })
-                        else
-                          prev.fish;
                     })
                 ];
                 inherit system;
@@ -69,7 +54,7 @@
       ./lib; {
       homeConfigurations = builtins.listToAttrs [
         (mkConfig { username = "dan"; host = "mac2.local"; arch = arch.aarch64; os = os.darwin; })
-        (mkConfig { username = "dan"; host = "m5MBP.local"; arch = arch.aarch64; os = os.darwin; })
+        (mkConfig { username = "dan"; host = "dd-m5max.local"; arch = arch.aarch64; os = os.darwin; })
         (mkConfig { username = "dan"; host = "the-puter"; arch = arch.x86_64; os = os.linux; })
         (mkConfig { username = "dan"; host = "nixos"; arch = arch.aarch64; os = os.linux; })
       ];
