@@ -124,3 +124,17 @@ vim.keymap.set('n', '-', ':lua require("oil.actions").parent.callback()<cr>')
 
 -- Text to journal entry
 vim.keymap.set('v', 'tt', 'x:!shortcuts run jfc<cr>P')
+
+-- Rex
+if vim.env.REX_BLOCK and not vim.env.TMUX then
+    vim.g.tmux_navigator_no_mappings = 1
+    for key, direction in pairs({ h = 'left', j = 'down', k = 'up', l = 'right' }) do
+        vim.keymap.set('n', '<C-' .. key .. '>', function()
+            local window = vim.api.nvim_get_current_win()
+            vim.cmd.wincmd(key)
+            if vim.api.nvim_get_current_win() == window then
+                vim.fn.jobstart({ 'rex', 'focus', direction, '-s', vim.env.REX_BLOCK })
+            end
+        end)
+    end
+end
