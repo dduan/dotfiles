@@ -22,4 +22,5 @@ with pkgs;
   tre-command
   wget
   pkgsUnstable.zig
+  pkgsUnstable.zls
 ]
